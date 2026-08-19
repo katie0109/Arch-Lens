@@ -321,22 +321,6 @@ bash scripts/consumer-smoke.sh
 - 빌드된 실제 CLI를 임시 프로젝트에서 실행하는 E2E fixture
 - Node 20/22 CI matrix
 - tarball pack → clean install → `init`/`scan` consumer smoke test
-- Conventional Commits와 기능 단위 PR 기록
-
----
-
-## 설계상의 선택과 현재 한계
-
-포트폴리오에서 결과만큼 중요한 것은 트레이드오프를 명확히 드러내는 것이라 생각해 현재 한계도 함께 기록합니다.
-
-- **실행형 플러그인은 신뢰 경계입니다.** npm 플러그인은 일반 Node 코드와 같은 권한으로 실행되므로, 신뢰한 패키지만 사용해야 합니다.
-- **현재 그래프는 파일·정적 import/export 중심입니다.** symbol-level dependency와 모든 dynamic import 패턴을 분석하지는 않습니다.
-- **`--affected`는 영향 범위의 결과를 필터링합니다.** 그래프 구성과 전체 규칙 실행 자체를 완전히 생략하는 true affected execution은 후속 과제입니다.
-- **baseline은 rule + file별 개수 기반입니다.** 라인 이동과 메시지 변경에는 강하지만 개별 위반 identity를 완전히 추적하지는 않습니다.
-- **benchmark는 엔진 in-process 측정입니다.** 실제 CLI 성능에는 Node startup과 config/plugin loading 시간이 추가됩니다.
-
-다음 마일스톤은 플러그인 실행 timeout/격리, symbol graph 확장, true affected execution입니다.
-
 ---
 
 ## 문서
